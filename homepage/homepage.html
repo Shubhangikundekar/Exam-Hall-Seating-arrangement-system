@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Hall Seating Arrangement System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Georgia&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-light: #F3EBF6;
+            --bg-white: #FFFFFF;
+            --primary: #9C27B0;
+            --primary-dark: #8C55AA;
+            --primary-gradient: linear-gradient(to right, #9C27B0, #E040FB);
+            --accent: #E040FB;
+            --text-dark: rgb(38, 50, 56);
+            --text-muted: #777;
+            --shadow: 0px 11px 35px 2px rgba(0, 0, 0, 0.10);
+            --border-radius: 1.5em;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Ubuntu', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* ---- NAVBAR ---- */
+        .navbar {
+            background-color: var(--bg-white);
+            box-shadow: 0 2px 12px rgba(156, 39, 176, 0.10);
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar .logo i {
+            font-size: 26px;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 18px;
+            border-radius: 20px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-links li a:hover {
+            background: linear-gradient(to right, #9C27B0, #E040FB);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(156, 39, 176, 0.3);
+        }
+
+        /* ---- HERO ---- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 90px 40px 70px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(156, 39, 176, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(156, 39, 176, 0.25);
+            padding: 7px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 28px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--text-dark);
+            margin-bottom: 22px;
+        }
+
+        .hero h1 .highlight {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: var(--text-muted);
+            max-width: 580px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 13px 32px;
+            border-radius: 5em;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(156, 39, 176, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(156, 39, 176, 0.45);
+        }
+
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--primary);
+            border: 2px solid rgba(156, 39, 176, 0.3);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* ---- STATS STRIP ---- */
+        .stats-strip {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding: 10px 60px 60px;
+        }
+
+        .stat-pill {
+            background: var(--bg-white);
+            border-radius: 50px;
+            padding: 14px 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow);
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-dark);
+        }
+
+        .stat-pill i {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .stat-pill span {
+            color: var(--primary);
+        }
+
+        /* ---- FEATURES ---- */
+        .features {
+            padding: 70px 60px;
+            background-color: var(--bg-white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 55px;
+        }
+
+        .section-header .label {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 35px 30px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(156, 39, 176, 0.25);
+            box-shadow: 0 12px 35px rgba(156, 39, 176, 0.15);
+            background: var(--bg-white);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #9C27B0, #E040FB);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .feature-icon i {
+            font-size: 24px;
+            color: #fff;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-family: Georgia, serif;
+        }
+
+        /* ---- FOOTER ---- */
+        footer {
+            background-color: var(--bg-white);
+            border-top: 1px solid rgba(156, 39, 176, 0.12);
+            padding: 55px 60px 25px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 35px;
+            max-width: 1100px;
+            margin: 0 auto 35px;
+        }
+
+        .footer-section h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .footer-section p,
+        .footer-section ul li {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 14px;
+            font-family: Georgia, serif;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: 'Ubuntu', sans-serif;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .social-icons a {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-light);
+            border: 1px solid rgba(156, 39, 176, 0.2);
+            border-radius: 50%;
+            color: var(--primary);
+            transition: all 0.25s ease;
+            font-size: 15px;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-gradient);
+            color: #fff;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(156, 39, 176, 0.3);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(156, 39, 176, 0.10);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-family: Georgia, serif;
+        }
+
+        /* ---- SCROLL REVEAL ---- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.7s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 768px) {
+            .navbar { padding: 16px 25px; }
+            .nav-links { gap: 5px; }
+            .hero { padding: 60px 25px 50px; }
+            .hero h1 { font-size: 34px; }
+            .stats-strip { padding: 10px 25px 40px; }
+            .features { padding: 50px 25px; }
+            footer { padding: 40px 25px 20px; }
+        }
+
+        @media (max-width: 520px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 28px; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .section-header h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            Exam Hall Seating System
+        </div>
+        <ul class="nav-links">
+            <li><a href="homepage.html"><i class="fa-solid fa-house"></i> Home</a></li>
+            <li><a href="login_student.php"><i class="fa-solid fa-user-graduate"></i> Student</a></li>
+            <li><a href="login_admin.php"><i class="fa-solid fa-shield"></i> Admin</a></li>
+            </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        
+        <h1>
+            <span class="highlight">Exam Hall Seating</span><br>
+            Arrangement System
+        </h1>
+        <p>
+            Automatically assign students to seats based on room capacity, exam schedules, and invigilator availability — reducing manual effort and errors.
+        </p>
+        <div class="hero-buttons">
+            <a href="studentlogin.html" class="btn btn-primary">
+                <i class="fa-solid fa-rocket"></i> Get Started
+            </a>
+            <a href="#features" class="btn btn-secondary">
+                <i class="fa-solid fa-circle-info"></i> Learn More
+            </a>
+        </div>
+    </section>
+
+    
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <div class="section-header reveal">
+            <div class="label">Why Choose Us</div>
+            <h2>Powerful Features for Modern Education</h2>
+            <p>Everything you need to manage exam seating arrangements efficiently and effectively.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h3>Auto-Generation</h3>
+                <p>Intelligent algorithm automatically assigns seats based on room capacity, exam schedules, and student requirements with zero manual intervention.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Conflict Prevention</h3>
+                <p>Built-in validation prevents scheduling conflicts, duplicate assignments, and ensures optimal room utilization for every exam session.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>Real-Time Analytics</h3>
+                <p>Comprehensive dashboards provide instant insights into seating capacity, utilization rates, and examination statistics.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fa-solid fa-file-export"></i></div>
+                <h3>Export & Print</h3>
+                <p>Generate professional PDF reports, seating charts, and hall tickets instantly for students and invigilators.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h2><i class="fa-solid fa-graduation-cap"></i> About Exam Hall Seating</h2>
+                <p>Automatically assign students to seats based on room capacity, exam schedules, and invigilator availability — reducing manual effort and errors.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h2>Quick Access</h2>
+                <ul>
+                    <li><a href="homepage.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+                    <li><a href="studentlogin.html"><i class="fa-solid fa-chevron-right"></i> Student Portal</a></li>
+                    <li><a href="adminlogin.html"><i class="fa-solid fa-chevron-right"></i> Admin Dashboard</a></li>
+                    </ul>
+            </div>
+
+            <div class="footer-section">
+                <h2>Resources</h2>
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Documentation</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> API Reference</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Support Center</a></li>
+                    <li><a href="#"><i class="fa-solid fa-chevron-right"></i> FAQs</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h2>Contact Us</h2>
+                <ul>
+                    <li><i class="fa-solid fa-envelope"></i> shubhangikundekar2005@gmail.com</li>
+                    <li><i class="fa-solid fa-envelope"></i> shrutikothawale2005@gmail.com</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Pune, Maharashtra, India</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Exam Seating Pro | Crafted with <i class="fa-solid fa-heart" style="color: #E040FB;"></i> by Shruti & Shubhangi | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal
+        function revealOnScroll() {
+            document.querySelectorAll('.reveal').forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight - 120) el.classList.add('active');
+            });
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const t = document.querySelector(a.getAttribute('href'));
+                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        window.addEventListener('load', revealOnScroll);
+        window.addEventListener('scroll', revealOnScroll);
+    </script>
+</body>
+</html>
